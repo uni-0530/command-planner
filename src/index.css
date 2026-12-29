@@ -1,1 +1,26 @@
 @import "tailwindcss";
+
+/* 色と文字の決まり。bg-ink や font-title のように使える */
+@theme {
+  --color-ink: #2b2627;
+  --color-floor: #efece7;
+  --color-tile: #d9d4cd;
+  --color-accent: #b8261b;
+  --color-impulse: #e08a4c;
+  --color-chain: #63bda4;
+  --color-repeat: #a78bea;
+  --color-chest: #e0a050;
+
+  --font-sans: "M PLUS 1", "Yu Gothic UI", "Meiryo", sans-serif;
+  --font-title: DotGothic16, "M PLUS 1", "Yu Gothic UI", sans-serif;
+  --font-mono: "M PLUS 1 Code", Consolas, "MS Gothic", monospace;
+}
+
+button:not(:disabled) {
+  cursor: pointer;
+}
+
+:focus-visible {
+  outline: 3px solid var(--color-accent);
+  outline-offset: 1px;
+}

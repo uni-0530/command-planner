@@ -21,6 +21,11 @@ async function send<T>(method: Method, path: string, data?: object): Promise<T> 
     method,
     headers: data ? { 'Content-Type': 'application/json' } : undefined,
     body: data ? JSON.stringify(data) : undefined,
+  }).catch(() => {
+    // npm run dev が止まっていて、つながらないとき
+    const error = new ApiError('つながりません。ターミナルで npm run dev が動いているか確認してください')
+    error.status = 503
+    throw error
   })
   const json = await response.json().catch(() => ({}))
   if (!response.ok) {

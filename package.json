@@ -4,6 +4,7 @@
   "version": "0.0.0",
   "type": "module",
   "scripts": {
+    "start": "concurrently -k -n api,web \"node server/index.ts\" \"vite --open\"",
     "dev": "concurrently -k -n api,web \"node server/index.ts\" \"vite\"",
     "build": "tsc -b && vite build",
     "lint": "oxlint",
